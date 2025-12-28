@@ -1,0 +1,55 @@
+{% extends 'profile_center/profile_center.html' %}
+{% load static %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/tom-select/dist/js/tom-select.complete.min.js"></script>
+<script src="{% static 'js/game_detail.js' %}"></script>
+<script src="{% static 'js/upload_game_detail.js' %}"></script>
+{% endblock %}
+
+{% block title %}資料節點—編輯遊戲{% endblock %}
+
+{% block content %}
+{{ cards|json_script:"initial-cards" }}
+<div id="playerCenter">
+    <div id="playerProfile">
+        <div id="playerDetail">
+            {% if profile.photo %}
+            <img src="{{ profile.photo.url }}" alt="User Photo">
+            {% else %}
+            <img src="{% static 'assets/images/No3BASE.png' %}" alt="Default Photo">
+            {% endif %}
+            <p id="playerName">{{ name }}<span>Lv. {{ profile.level }}</span></p>
+            <p id="playerDays">進入基地　<span>{{ profile.signupDays }}</span>　天</p>
+            <p id="playerSign">個性簽名</p>
+            <p>{{ profile.slogan }}</p>
+            <div id="playerTool">
+                <div class="line"></div>
+                <a class="active" href="{% url 'profileCenter:playerProfile' %}">基本資料</a>
+                <div class="line"></div>
+                <a href="{% url 'profileCenter:dailyMission' %}">每日任務</a>
+                <div class="line"></div>
+                <a href="{% url 'profileCenter:myArticle' %}">我的文章</a>
+                <div class="line"></div>
+                <a href="{% url 'profileCenter:myDraft' %}">我的草稿</a>
+                <div class="line"></div>
+                <a href="{% url 'profileCenter:myBookmark' %}">我的收藏</a>
+                <div class="line"></div>
+                <a href="{% url 'profileCenter:myFans' %}">粉絲關注</a>
+                <div class="line"></div>
+            </div>
+        </div>
+    </div>
+    <div id="playerContent">
+        <div class="innerContent">
+            <div class="contentTitle">
+                <p class="detailTitle">編輯遊戲</p>
+                <a href="{% url 'profileCenter:playerProfile' %}"><button class="editBtn">返回</button></a>
+            </div>
+            <div id="selectFields"></div>
+            <button id="addBtn" class="editBtn" type="button">新增</button>
+            <button id="saveBtnDown" class="editBtn" type="button">儲存</button>
+        </div>
+    </div>
+</div>
+{% endblock %}
